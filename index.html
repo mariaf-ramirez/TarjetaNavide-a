@@ -1,28 +1,29 @@
+
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carta de Navidad Interactiva</title>
+
     <style>
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+
       body {
         min-height: 100vh;
         display: grid;
         place-items: center;
         background: radial-gradient(circle at top, #1b4332, #081c15);
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
+        font-family: system-ui, -apple-system, sans-serif;
         color: #fff;
         overflow: hidden;
         padding: 1rem;
       }
+
       .snowflake {
         position: fixed;
         top: -10px;
@@ -30,16 +31,19 @@
         pointer-events: none;
         animation: fall linear infinite;
       }
+
       @keyframes fall {
         to {
           transform: translateY(110vh) rotate(360deg);
         }
       }
+
       .scene {
         width: min(420px, 100%);
         text-align: center;
         z-index: 2;
       }
+
       .envelope {
         background: #c1121f;
         border-radius: 16px;
@@ -49,13 +53,16 @@
         transition: transform 0.25s ease;
         border: 2px solid #ffd166;
       }
+
       .envelope:hover {
         transform: translateY(-4px);
       }
+
       .envelope h1 {
         font-size: 1.6rem;
         margin-bottom: 0.6rem;
       }
+
       .envelope p {
         color: #ffe5ec;
         font-size: 0.95rem;
@@ -71,9 +78,11 @@
         border: 3px solid #d4af37;
         animation: popIn 0.4s ease;
       }
+
       .card.open {
         display: block;
       }
+
       @keyframes popIn {
         from {
           opacity: 0;
@@ -84,16 +93,19 @@
           transform: scale(1);
         }
       }
+
       .card h2 {
         color: #b51724;
         font-size: 1.5rem;
         margin-bottom: 0.8rem;
       }
+
       .card p {
         line-height: 1.55;
         margin-bottom: 1.2rem;
         font-size: 1rem;
       }
+
       .btn {
         background: #1b4332;
         color: #fff;
@@ -104,9 +116,11 @@
         cursor: pointer;
         transition: background 0.2s ease;
       }
+
       .btn:hover {
         background: #2d6a4f;
       }
+
       .wish {
         margin-top: 1rem;
         padding: 0.85rem;
@@ -117,38 +131,73 @@
         min-height: 3rem;
         display: grid;
         place-items: center;
+        line-height: 1.5;
+      }
+
+      .counter {
+        margin-top: 0.8rem;
+        color: #777;
+        font-size: 0.85rem;
       }
     </style>
   </head>
+
   <body>
     <div class="scene">
+
       <div class="envelope" id="envelope" onclick="openCard()">
-        <div style="font-size: 2.6rem; margin-bottom: 0.5rem">🎄✉️</div>
-        <h1>Tienes una carta de Navidad</h1>
+        <div style="font-size: 2.6rem; margin-bottom: 0.5rem">
+          🎄✉️
+        </div>
+
+        <h1>Carta de Navidad para Diego</h1>
         <p>Toca aquí para abrirla</p>
       </div>
 
       <div class="card" id="card">
-        <h2>¡Feliz Navidad! ✨</h2>
+
+        <h2>¡Feliz Navidad!🎄✨</h2>
+
         <p>
-          Que estas fiestas estén llenas de calma, buenas charlas, abrazos
-          sinceros y momentos que se queden contigo todo el próximo año.
+          Espero que esta Navidad te regale momentos bonitos,
+          tranquilidad, muchas sonrisas y tiempo para disfrutar
+          de las personas que quieres.
+
+          A veces, los mejores regalos no vienen envueltos,
+          sino en forma de buenos momentos, personas especiales
+          y recuerdos que nos acompañan.
         </p>
-        <button class="btn" onclick="newWish()">Descubrir un deseo</button>
+
+        <button class="btn" id="wishButton" onclick="newWish()">
+          Descubrir un deseo
+        </button>
+
         <div class="wish" id="wishBox">
-          Haz clic para generar tu deseo navideño
+          Haz clic para descubrir tu primer deseo navideño 🎁
         </div>
+
+        <div class="counter" id="counter">
+          0 de 10 deseos descubiertos
+        </div>
+
       </div>
     </div>
 
     <script>
       const wishes = [
-        "🎁 Mucha salud y tranquilidad para ti y los tuyos.",
-        "🌟 Que el próximo año te traiga proyectos que te emocionen.",
-        "☕️ Días lentos, buen café y risas sin prisa.",
-        "✈️ Un viaje pendiente o una nueva aventura por vivir.",
-        "❤️ Que nunca te falte gente que sume a tu camino.",
+        "🎁 Mucha salud, tranquilidad y momentos felices para ti y los tuyos.",
+        "🌟 Que el próximo año te traiga proyectos que te emocionen y metas cumplidas.",
+        "☕️ Días tranquilos, buenas conversaciones y muchas razones para sonreír.",
+        "✈️ Viajes, aventuras y experiencias que se conviertan en recuerdos inolvidables.",
+        "🤍 Que nunca te falten personas que sumen cosas bonitas a tu vida.",
+        "🚀 Que nunca pierdas la motivación para luchar por todo lo que quieres lograr.",
+        "🍀 Que la vida te sorprenda con oportunidades y noticias que te hagan feliz.",
+        "✨ Que cada esfuerzo tenga su recompensa y puedas sentirte orgulloso de tus logros.",
+        "🥂 Que el nuevo año llegue cargado de nuevos comienzos, aprendizajes y momentos especiales.",
+        "❤️ Y, sobre todo, que seas muy feliz y que nunca te falten motivos para disfrutar de la vida."
       ];
+
+      let currentWish = 0;
 
       function openCard() {
         document.getElementById("envelope").style.display = "none";
@@ -157,18 +206,66 @@
 
       function newWish() {
         const box = document.getElementById("wishBox");
-        const pick = wishes[Math.floor(Math.random() * wishes.length)];
-        box.textContent = pick;
+        const button = document.getElementById("wishButton");
+        const counter = document.getElementById("counter");
+
+        if (currentWish < wishes.length) {
+
+          box.textContent = wishes[currentWish];
+
+          currentWish++;
+
+          counter.textContent =
+            currentWish + " de 10 deseos descubiertos";
+
+          if (currentWish === wishes.length) {
+            button.textContent = "Finalizar ✨";
+          }
+
+        } else {
+
+          box.textContent =
+            "🎄 Si llegaste hasta aquí, espero que cada uno de estos deseos encuentre su camino hacia ti. Gracias por tomarte el tiempo de descubrirlos. Lo quiero mucho 🤍  Besitoooos...";
+
+          counter.textContent = "10 de 10 deseos descubiertos ❤️";
+
+          button.textContent = "Volver a empezar";
+
+          currentWish = -1;
+        }
+
+        if (currentWish === -1) {
+          currentWish = 0;
+          button.onclick = restartWishes;
+        }
+      }
+
+      function restartWishes() {
+        currentWish = 0;
+
+        document.getElementById("wishBox").textContent =
+          "Haz clic para descubrir tu primer deseo navideño 🎁";
+
+        document.getElementById("counter").textContent =
+          "0 de 10 deseos descubiertos";
+
+        const button = document.getElementById("wishButton");
+
+        button.textContent = "Descubrir un deseo";
+        button.onclick = newWish;
       }
 
       for (let i = 0; i < 28; i++) {
         const flake = document.createElement("div");
+
         flake.className = "snowflake";
         flake.textContent = "❄";
+
         flake.style.left = Math.random() * 100 + "vw";
         flake.style.fontSize = 10 + Math.random() * 14 + "px";
         flake.style.animationDuration = 5 + Math.random() * 7 + "s";
         flake.style.animationDelay = Math.random() * 5 + "s";
+
         document.body.appendChild(flake);
       }
     </script>
